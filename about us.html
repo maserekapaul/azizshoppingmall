@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+         /* Color Scheme */
+        :root {
+            --primary: #FFD700; /* Gold */
+            --secondary: #006600; /* Uganda Green */
+            --accent: #CC0000; /* Uganda Red */
+            --light: #FFFFFF;
+            --dark: #222222;
+            --gray: #F5F5F5;
+        }
+       
+        body {
+            justify-content: center;
+            background-image: url(yg.jpg);
+            color: var(--dark);
+            line-height: 1.6;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+         /* Navigation */
+        nav {
+            background-color:green;
+            padding: 2rem 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            word-spacing: 0cm;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: larger;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: larger;
+            padding: 0 20px;
+        }
+
+        .logo {
+            align-content: center;
+            color: darkgoldenrod;
+            align-items:center;
+            font-size: larger;
+        } 
+        .nav-links {
+            display: flex;
+            list-style: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 30px;
+        }
+
+        .nav-links a {
+            color: #0540e3;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+         .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(2, 5, 146, 0.961), rgba(0,0,0,0.6));
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #188d01);
+            color: #1e3c72;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(214, 182, 1, 0.4);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: #046302;
+            margin-bottom: 3rem;
+            font-family: impact;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+        }
+
+        /* Our Story */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-image {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image::before {
+            content: url();
+            font-size: 10em;
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .story-content h3 {
+            font-size: 1.8em;
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .story-content p {
+            font-size: 1.1em;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background: rgb(159, 207, 235);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+           background: var(--primary);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border: none;
+            font-size: 13px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #11018a, #0a9703);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: rgb(203, 201, 201);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(251, 222, 6, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .h1 {
+            font-size: 40px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #FFD700;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #ffd700, #02188a);
+        }
+
+        /* Location */
+        .location-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .location-map {
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .social-links {
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            margin: 0 10px;
+            background: #2a5298;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #ffd700;
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .story-grid,
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+        </div><div class="logo"><center>
+                AsM<br/><img src="buj.jpg" width="80px" alt="Logo" style="height: 90px;"></center></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="h1">AZIZ SHOPPING MALL</div>
+            <ul class="nav-links">
+                <li><button type="button" class="btn btn-danger"><a href="home.html">Home</a></button></li>
+                <li><button type="button" class="btn btn-warning"><a href="about us.html">About us</a></button></li>
+                <li><button type="button" class="btn btn-info"><a href="our services.html"> Our Services</a></button></li>
+                <li><button type="button" class="btn btn-danger"><a href="public forms and responses.html">Public forms and Responses</a></button></li>
+                </ul>
+        </div>
+    </nav>
+     
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About Aziz Shopping Mall</h1>
+            <p>Your trusted shopping destination in FortPortal, Uganda. Bringing world-class retail experience to the heart of Western Uganda since 2015.</p>
+            <p>Our address is fixed with one main shopping store in Mpanga-Fortportal city opposite the market,
+                <br/>though we operete in all areas across the country. the business delivers purchased products to the exact customer.<br/>
+                Aziz shopping mall caters for its customers by provinding notes for every order made and sending folloup questioneer on satisfaction the product was after receiving.
+            </p>
+            <p>Never loose hope by tracking us in Kabarole district,Fortportal city, opposite Mpanga market off Kampala road.</p>
+            <p>our services are affordable.</p>
+            <p style="font-weight: bold;font-size: 30px;color: #0540e3;"><marquee>WE SERVE TO MAKE LIFE EASIER</marquee></p>
+            <a href="discover our story.html" class="cta-button">Discover Our Story</a>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <br/><br/><br/><br/><section id="story" class="container">
+        <h2 class="section-title">Our Story</h2>
+        <div class="story-grid">
+            <div class="story-image"></div>
+            <div class="story-content">
+                <h3>Founded with Passion in 2015</h3>
+                <p>Aziz Shopping Mall was established by visionary entrepreneur Mr. Aziz ABDUL P masereka with a simple dream: to create Uganda's premier shopping destination in the beautiful city of Fort Portal. <br/>
+                    What started as a modest retail space has grown into Western Uganda's largest shopping mall.</p>
+                <p>Located in the heart of FortPortal - the tourism capital of Uganda, we serve over 50,000 customers monthly with quality products, exceptional service, and unbeatable prices.</p>
+                <blockquote>"Shopping made simple, smiles guaranteed!"</blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Achievements -->
+    <section class="container">
+        <h2 class="section-title">Our Achievements</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">Achievement</div>
+                <h4>Happy Customers</h4>
+                <p>Monthly visitors who trust us</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">more than 100+ visitoros a day</div>
+                <h4>Product Categories</h4>
+                <p>Everything from electronics to fashion</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">9+</div>
+                <h4>Years Serving</h4>
+                <p>Trusted since 2015<br/>
+                Operating since 2015</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">time of service (11yrs)</div>
+                <h4>Local Jobs</h4>
+                <p>Employing Fort Portal community and outside communities</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team -->
+    <section class="container">
+        <h2 class="section-title">Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="img">
+                
+                <p><img src="xy.png" alt="xy" width="300px" height="300px"><br/>
+                    <h3>M.P aziz ABDUL</h3>
+                     An IT specialist and Business man</p>
+                <p class="role">Founder & CEO</p>
+                <p>Visionary leader with 20+ years in retail. Passionate about bringing world-class shopping to Uganda.</p>
+            </div>
+            
+            <div class="team-card">
+                <div class="img">
+                </div>
+                
+                <p><img src="kn.JPG" alt="kn" width="300px" height="300px"><br/>
+                    <h3>Atukwatsa Adellah</h3></p>
+                <p class="role">Operations Director</p>
+                <p>Manages daily operations ensuring smooth customer experience and efficient supply chain.</p>
+            </div>
+            <div class="team-card">
+                <div class="img">
+                </div>
+                
+                <p><img src="felix.jpg" alt="felix" width="300px" height="300px"><br/>
+                    <h3>Agaba Felix</h3></p>
+                <p class="role">Marketing officer</p>
+                <p>He handles the virtual space of buying and selling and also accounts<br/>
+                He operate in all Districts</p>
+            <div class="team-card">
+                <div class="img">
+                    <p><img src="XN.jpg" alt="XN" width="300px" height="300px"></p>
+                </div>
+                <h3>Erikhana Siblingana</h3>
+                <p class="role">Store Manager</p>
+                <p>15 years experience ensuring every customer leaves with a smile.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="location-section" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Visit Us in Fort Portal</h2>
+            <div class="location-content">
+                <div>
+                    <h3>Main Street Mpanga, opposite the market, Fort Portal</h3>
+                    <p><strong>Address:</strong>High Street off Kampala road, Central Division<br>
+                    Fort Portal City, Western Region<br>
+                    Uganda (UG)</p>
+                    <p><strong>Phone:</strong> +256 703383590, +256 761540595<br>
+                    <strong>Email:</strong> paulmasereka250@gmail.com<br>
+                    <strong> Hours:</strong> Mon-fri 8AM-9PM | Sat 9AM-7PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>Aziz Shopping Mall</h3>
+            <p>Your Premier Shopping Destination in Fort Portal, Uganda</p>
+            <div class="social-links">
+            <li><button type="button" class="btn btn-danger"><a href="see more.html" class="btn">see more</a></button></li>
+        
+<li><button type="button" class="btn btn-danger"><a href="shop now.html" class="btn">Visit Store</a></button></li>                <a href="#">🐦</a>
+<p><a href="discover our story.html" class="cta-button">Discover Our Story</a></p>
+            </div>
+            <p>&copy; 2015 Aziz Shopping Mall. All rights reserved. | Fort Portal, Uganda</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Catalog - Product Lists</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-image: url(yg.jpg);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #f1da05;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(1, 34, 199, 0.984);
+        }
+
+        .category-section {
+            background: rgb(245, 229, 2);
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .category-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-header {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+        }
+
+        .product-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #04cf19;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #05d15a;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(3, 43, 221, 0.4);
+        }
+         /* Navigation */
+        nav {
+            background-color:rgb(0, 26, 128);
+            padding: 2rem 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            word-spacing: 0cm;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: larger;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: larger;
+        }
+         .nav-links {
+            display: flex;
+            list-style: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 30px;
+        }
+
+        .nav-links a {
+            color: #05e305;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f1da05;
+        }
+
+
+        .shopping-cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-width: 300px;
+            display: none;
+        }
+
+        .cart-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #27ae60;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                padding: 20px;
+            }
+            
+            .shopping-cart {
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><button type="button" class="btn btn-danger"><a href="home.html">Home</a></button></li>
+                <li><button type="button" class="btn btn-warning"><a href="about us.html">About us</a></button></li>
+                </ul>
+        </div>
+    </nav>
+    <button class="cart-toggle" onclick="toggleCart()">🛒 Cart (0)</button>
+    
+    <div class="shopping-cart" id="shoppingCart">
+        <h3>Shopping Cart</h3>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">Ugx0000</div>
+        <button class="add-to-cart" onclick="clearCart()" style="margin-top: 15px;">Clear Cart</button>
+    </div>
+
+    <div class="container">
+        <h1> Shopping Catalog</h1>
+
+        <!-- Electronics Category -->
+        <div class="category-section">
+            <div class="category-header">Electronics</div>
+            <div class="products-grid">
+                <div class="product-card" data-product='{"name":"Smartphone Pro","price":599,"category":"Electronics"}'>
+                    <div class="product-image"><img src="Screenshot 9.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Smartphones</div>
+                    <div class="product-price">At Ugx 300000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Wireless Headphones","price":149,"category":"Electronics"}'>
+                    <div class="product-image"><img src="Screenshot 11.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Bikes</div>
+                    <div class="product-price">At Ugx 200000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Smart Watch","price":299,"category":"Electronics"}'>
+                    <div class="product-image"><img src="Screenshot 10.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Phones</div>
+                    <div class="product-price">At Ugx 500000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Tablet 12\"","price":399,"category":"Electronics"}'>
+                    <div class="product-image"><img src="Screenshot 20.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">UK used Computers</div>
+                    <div class="product-price">At Ugx 400000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clothing Category -->
+        <div class="category-section">
+            <div class="category-header">Fashions</div>
+            <div class="products-grid">
+                <div class="product-card" data-product='{"name":"Designer T-Shirt","price":45,"category":"Clothing"}'>
+                    <div class="product-image"><img src="Screenshot 1.png" alt="Screenshot" width="300px" height="300px"><br/>
+                    <img src="Screenshot 3.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Gentle Men Fashions</div>
+                    <div class="product-price">At 70000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Jeans Classic","price":79,"category":"Clothing"}'>
+                    <div class="product-image"><img src="Screenshot 8.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Jeans Classic</div>
+                    <div class="product-price">At Ugx 40000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Sneakers","price":129,"category":"Clothing"}'>
+                    <div class="product-image"><img src="Screenshot 4.png" alt="Screenshot" width="300px" height="300px"><br/>
+                    <img src="Screenshot 7.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Shoes</div>
+                    <div class="product-price">At Ugx 80000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Leather Jacket","price":199,"category":"Clothing"}'>
+                    <div class="product-image"><img src="Screenshot 2.png" alt="Screenshot" width="300px" height="300px"><br/>
+                    <img src="Screenshot 7.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Leather Female Fashions</div>
+                    <div class="product-price">At Ugx 50000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home & Garden Category -->
+        <div class="category-section">
+            <div class="category-header">Ultensiles</div>
+            <div class="products-grid">
+                <div class="product-card" data-product='{"name":"Coffee Maker","price":89,"category":"Home"}'>
+                    <div class="product-image"><img src="Screenshot 12.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Coffee Maker and pans</div>
+                    <div class="product-price">At Ugx 20000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Robot Vacuum","price":299,"category":"Home"}'>
+                    <div class="product-image"><img src="Screenshot 13.png" alt="Screenshot" width="300px" height="300px"><br/>
+                    <img src="Screenshot 14.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Electric cookere Plates</div>
+                    <div class="product-price">At Ugx 75000</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Garden Set","price":159,"category":"Garden"}'>
+                    <div class="product-image"><img src="Screenshot 15.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Garden Set</div>
+                    <div class="product-price">At Ugx 20000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Outdoor Lamp","price":69,"category":"Garden"}'>
+                    <div class="product-image"><img src="Screenshot 16.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Outdoor Lamp</div>
+                    <div class="product-price">At Ugx 25000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Category -->
+        <div class="category-section">
+            <div class="category-header">Books</div>
+            <div class="products-grid">
+                <div class="product-card" data-product='{"name":"Fiction Bestseller","price":19,"category":"Books"}'>
+                    <div class="product-image"><img src="Screenshot 21.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Home learning Tablets and Computers</div>
+                    <div class="product-price">At Ugx 300000</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Programming Guide","price":39,"category":"Books"}'>
+                    <div class="product-image"><img src="Screenshot 18.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Note Books</div>
+                    <div class="product-price">At Ugx 5000</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+                <div class="product-card" data-product='{"name":"Cookbook","price":25,"category":"Books"}'>
+                    <div class="product-image"><img src="Screenshot 19.png" alt="Screenshot" width="300px" height="300px"></div>
+                    <div class="product-name">Exercise Books</div>
+                    <div class="product-price">At Ugx 1000 Above</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let cartVisible = false;
+
+        function addToCart(button) {
+            const productCard = button.closest('.product-card');
+            const productData = JSON.parse(productCard.dataset.product);
+            
+            cart.push(productData);
+            updateCartDisplay();
+            
+            // Visual feedback
+            button.textContent = 'Added! ✓';
+            button.style.background = '#27ae60';
+            setTimeout(() => {
+                button.textContent = 'Add to Cart';
+                button.style.background = '';
+            }, 1500);
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartToggle = document.querySelector('.cart-toggle');
+            
+            cartItems.innerHTML = '';
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>$${item.price} <button onclick="removeFromCart(${index})" style="background:red;color:white;border:none;border-radius:50%;width:25px;height:25px;cursor:pointer;margin-left:10px;">×</button></span>
+                `;
+                cartItems.appendChild(cartItem);
+                total += item.price;
+            });
+            
+            cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+            cartToggle.textContent = `🛒 Cart (${cart.length})`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartDisplay();
+        }
+
+        function toggleCart() {
+            const cartElement = document.getElementById('shoppingCart');
+            cartVisible = !cartVisible;
+            cartElement.style.display = cartVisible ? 'block' : 'none';
+        }
+
+        // Close cart when clicking outside
+        document.addEventListener('click', function(event) {
+            const cartElement = document.getElementById('shoppingCart');
+            const cartToggle = document.querySelector('.cart-toggle');
+            
+            if (cartVisible && 
+                !cartElement.contains(event.target) && 
+                !cartToggle.contains(event.target)) {
+                cartElement.style.display = 'none';
+                cartVisible = false;
+            }
+        });
+    </script>
+</body>
+</html>

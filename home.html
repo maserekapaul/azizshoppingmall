@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <title>Aziz Shopping mall</title>
+    <style>
+        /* Color Scheme */
+        :root {
+            --primary: #FFD700; /* Gold */
+            --secondary: #006600; /* Uganda Green */
+            --accent: #CC0000; /* Uganda Red */
+            --light: #FFFFFF;
+            --dark: #222222;
+            --gray: #F5F5F5;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+
+        body {
+            justify-content: center;
+            background-image: url(yg.jpg);
+            color: var(--dark);
+            line-height: 1.6;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-weight: bold;
+        }
+
+        /* Header with Hero Section */
+        .hero {
+            background: linear-gradient(rgba(1, 167, 4, 0.7), rgba(0,0,0,0.7));
+            height: 80vh;
+            color: var(--light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(240, 205, 7, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background-color:green;
+            padding: 2rem 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            word-spacing: 0cm;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: larger;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: larger;
+        }
+
+        .logo {
+            align-content: center;
+            color: darkgoldenrod;
+            align-items:center;
+            font-size: larger;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 30px;
+        }
+
+        .nav-links a {
+            color: #0540e3;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            font-size: 13px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .h1 {
+            font-size: 40px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            color: #FFD700;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 124, 1, 0.2);
+        }
+
+        /* Featured Stores Section */
+        .featured-stores {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            font-size: 2.5rem;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .store-card {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(224, 135, 1, 0.1);
+            transition: all 0.3s;
+        }
+
+        .store-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(232, 128, 1, 0.2);
+        }
+
+        .store-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .store-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .store-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .store-info {
+            padding: 1.5rem;
+        }
+
+        .store-info h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Promotions Banner */
+        .promo-banner {
+            background: linear-gradient(rgba(1, 18, 165, 0.7), rgba(0,0,0,0.7));
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light);
+            margin: 5rem 0;
+            padding: 0 2rem;
+        }
+
+        .promo-banner h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: var(--light);
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(214, 140, 1, 0.1);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links li {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+                <center>AsM<br/><img src="buj.jpg" width="80px" alt="Logo" style="height: 90px;"></center>
+            </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="h1">AZIZ SHOPPING MALL</div>
+            <ul class="nav-links">
+                <li><button type="button" class="btn btn-danger"><a href="home.html">Home</a></button></li>
+                <li><button type="button" class="btn btn-warning"><a href="about us.html">About us</a></button></li>
+                <li><button type="button" class="btn btn-info"><a href="our services.html"> Our Services</a></button></li>
+                <li><button type="button" class="btn btn-danger"><a href="public forms and responses.html">Public forms and Responses</a></button></li>
+                </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Aziz Shopping Mall</h1>
+        <p>the Uganda's premier shopping destination featuring top brands, quality products, and exceptional customer service in a modern, inviting atmosphere.</p>
+        <p>We supply equally to our Clients across Uganda through providing a virtual space for exchanging goods and services </p>
+        <p>our products are Global reach and available 24/7. Logistics, Billings, and deleveries are offered in every corner</p>
+        <p style="font-weight: bold;font-size: 30px;color: #0540e3;"><marquee>WE SERVE TO MAKE LIFE EASIER</marquee></p>
+      <p><li><button type="button" class="btn btn-danger"><a href="see more.html" class="btn">see more</a></button></li></p>
+       </section><br/><br/><br/>
+
+    <!-- Existing Stores Section -->
+    <section class="existing-stores">
+    <h2 class="section-title">Existing Stores</h2>
+        <div class="store-grid">
+            <!-- Store 1 -->
+            <div class="store-card">
+                <div class="store-img">
+                    <img src="Screenshot 5.png" width="150px" height="140px">
+                </div>
+                <div class="store-info">
+                    <h3>Aziz Fashion House</h3>
+                    <p>Trendsetting clothing for men and women with latest African and international styles.</p>
+                    <br/>Grab your chance today by shopping with us.
+                     <li><button type="button" class="btn btn-danger"><a href="shop now.html" class="btn">Visit Store</a></button></li>
+                </div>
+            </div>
+
+            <!-- Store 2 -->
+            <div class="store-card">
+                <div class="store-img">
+                    <img src="Screenshot 10.png" width="150px" height="140px">
+                </div>
+                <div class="store-info">
+                    <h3>Tech stores</h3>
+                    <p>Premium electronics, gadgets, and home appliances with warranty.</p>
+                    <p>All types are avaible for you. Iphohes, Sumsung,Infinix,Tecno, Oale, Google pixel ans accesories</p>
+                    <br/>Windows computers, MacOS computers, Linux etc.
+                    <li><button type="button" class="btn btn-danger"><a href="shop now.html" class="btn">Dive into our stores</a></button></li>
+                </div>
+            </div>
+
+            <!-- Store 3 -->
+            <div class="store-card">
+                <div class="store-img">
+                    <img src="y.img.jpg" width="150px" height="140px">
+                </div>
+                <div class="store-info">
+                    <h3>Treasure in life</h3>
+                    <p>Execute the mode and build the whole man.</p>
+                    <br/>Look more Beatufull and Handson in Public for yourself recognition.
+                    <li><button type="button" class="btn btn-danger"><a href="shop now.html" class="btn">Browse more from our store</a></button></li>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Banner -->
+    <section class="promo-banner">
+        <h2>Grand Opening Special!</h2>
+        <p>open from Monday- Friday  AT 08:00am-05:00pm</p>
+        <br/> Submitte requests in only working Hours of Trading period, beyond that no response shall be delievered<br/>
+        therefore, your request is to be answered in the next Trading period.
+        <p>Enjoy 20% off all purchases this month when you use code AZIZ20 at checkout.</p>
+        <li><button type="button" class="btn btn-danger"><a href="shop now.html" class="btn">Place your order now</a></button></li>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                     <li><button type="button" class="btn btn-danger"><a href="home.html">Home</a></button></li>
+                    <li><button type="button" class="btn btn-warning"><a href="about us.html">About us</a></button></li>
+                    <li><button type="button" class="btn btn-danger"><a href="see more.html" class="see more">see more</a></button></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="contact us.html">Contact Us</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li><a href="privacy.html">privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <p>Fortportal, Kabarole<br>
+                Uganda</p>
+                <p>Phone: +256 703383590</p>
+                <p>Whatsapp: 0761540595</p>
+                <p>Email: paulmasereka250@gmail.com<br/>
+                paulmasereka50@gmail. come</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Aziz Shopping Mall. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
